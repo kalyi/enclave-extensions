@@ -1,8 +1,25 @@
-# C++ with CMake and Boost
+# cpp-cmake-boost
 
-Adds `clang` (including `clang++`), `cmake` (including `ctest`), and `libboost-dev` to the standard Debian-based Enclave image. GCC and Make remain available, and the feature does not change the default compiler. Projects that link to compiled Boost libraries may need extra packages.
+Clang, CMake, and Boost headers for C++ development. Opt-in (disabled by default).
 
-Enable it with `enclave --features +cpp-cmake-boost` from your project checkout after [installing the feature](../../README.md). To check the tools inside Enclave, run `clang++ --version`, `cmake --version`, and `ctest --version`.
+**Priority**: 100 (Enclave default)
+
+```sh
+enclave features add kalyi/enclave-extensions --name cpp-cmake-boost
+enclave --features +cpp-cmake-boost  # from your project checkout
+```
+
+## Packages (APT)
+
+| Package | Purpose |
+| --- | --- |
+| `clang` | C and C++ compilers (`clang`, `clang++`) |
+| `cmake` | Build configuration and CTest |
+| `libboost-dev` | Boost C++ headers |
+
+## Usage
+
+GCC and Make remain available, and the feature does not change the default compiler. To check the tools inside Enclave, run `clang++ --version`, `cmake --version`, and `ctest --version`.
 
 To try Clang for a C++ project, configure CMake in a separate build directory so it doesn't reuse a GCC cache:
 
@@ -11,4 +28,10 @@ cmake -S . -B build/clang-debug -DCMAKE_CXX_COMPILER=clang++ -DCMAKE_BUILD_TYPE=
 cmake --build build/clang-debug
 ```
 
-APT fetches the packages when Enclave builds the image. The feature adds no runtime network access, credentials, ports, persistent caches, or startup scripts. It does not set compiler or architecture flags, and package versions follow the base image's APT repositories.
+## Credentials, egress, and persistence
+
+No credentials, extra runtime network access, ports, persistent caches, or startup scripts. APT fetches the packages when Enclave builds the image.
+
+## Limitations
+
+The feature does not set compiler or architecture flags. Projects that link to compiled Boost libraries may need extra packages. Package versions follow the base image's APT repositories.
