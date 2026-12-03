@@ -1,0 +1,24 @@
+schemaVersion: "1"
+kind: mixin
+name: texlive
+displayName: TeX Live
+description: TeX Live toolchain for scientific documents, mathematics, and PGF/TikZ
+defaultEnabled: false
+priority: 70
+failOnInstallError: true
+aptPackages:
+  - biber
+  - chktex
+  - latexdiff
+  - latexmk
+  - poppler-utils
+  - qpdf
+  - texlive-bibtex-extra
+  - texlive-fonts-recommended
+  - texlive-latex-base
+  - texlive-latex-extra
+  - texlive-latex-recommended
+  - texlive-luatex
+  - texlive-pictures
+  - texlive-science
+  - texlive-xetex
