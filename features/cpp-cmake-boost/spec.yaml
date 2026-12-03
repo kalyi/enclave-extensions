@@ -2,9 +2,10 @@ schemaVersion: "1"
 kind: mixin
 name: cpp-cmake-boost
 displayName: C++ with CMake and Boost
-description: CMake and Boost headers for C++ development with Enclave's GCC and Make toolchain.
+description: Clang, CMake, and Boost headers alongside Enclave's GCC and Make toolchain.
 defaultEnabled: false
 failOnInstallError: true
 aptPackages:
+  - clang
   - cmake
   - libboost-dev

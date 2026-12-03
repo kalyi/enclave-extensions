@@ -4,7 +4,7 @@ A collection of opt-in features for [Eclipse Enclave](https://enclave.eclipse.de
 
 | Feature | Adds to the Enclave image |
 | --- | --- |
-| [cpp-cmake-boost](features/cpp-cmake-boost/) | CMake, CTest, and the Boost C++ headers |
+| [cpp-cmake-boost](features/cpp-cmake-boost/) | Clang, CMake, CTest, and the Boost C++ headers |
 
 Install from Git on the host:
 
